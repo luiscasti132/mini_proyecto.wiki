@@ -22,6 +22,7 @@ Se implementó un motor de cifrado dinámico mediante la función de orden super
 ### Función de orden superior y validaciones
 
 ```scala
+// Función de orden superior: recibe mensaje, clave y función de cifrado
 def procesarMensaje(
     mensaje: String,
     clave: Int,
@@ -61,6 +62,52 @@ def procesarMensaje(
     }
     (c.toInt ^ k).toChar
   }
+
+  def imprimirResultado(etiqueta: String, resultado: Try[String]): Unit = {
+    resultado match {
+      case Success(texto) => println(s"$etiqueta -> $texto")
+      case Failure(ex)    => println(s"$etiqueta -> Error: ${ex.getMessage}")
+    }
+  }
+
+```
+
+## Ejecución de pruebas en main
+
+```scala
+
+def main(args: Array[String]): Unit = {
+    // 1. Caso César: "FUNCIONAL" con k = 3 y descifrado con k = -3
+    val cesarCifrado = procesarMensaje("FUNCIONAL", 3, cifradoCesar)
+    imprimirResultado("César cifrado (k=3)", cesarCifrado)
+
+    cesarCifrado match {
+      case Success(texto) =>
+        val cesarDescifrado = procesarMensaje(texto, -3, cifradoCesar)
+        imprimirResultado("César descifrado (k=-3)", cesarDescifrado)
+      case Failure(ex) =>
+        println(s"No se pudo descifrar César: ${ex.getMessage}")
+    }
+
+    // 2. Caso XOR: "scala" con k = 5 y segunda aplicación con k = 5
+    val xorCifrado = procesarMensaje("scala", 5, cifradoXOR)
+    imprimirResultado("XOR cifrado (k=5)", xorCifrado)
+
+    xorCifrado match {
+      case Success(texto) =>
+        val xorRecuperado = procesarMensaje(texto, 5, cifradoXOR)
+        imprimirResultado("XOR descifrado (k=5)", xorRecuperado)
+      case Failure(ex) =>
+        println(s"No se pudo recuperar XOR: ${ex.getMessage}")
+    }
+
+    // 3. Pruebas de manejo de errores
+    imprimirResultado("Mensaje vacío", procesarMensaje("", 3, cifradoCesar))
+    imprimirResultado("Mensaje nulo", procesarMensaje(null, 3, cifradoCesar))
+    imprimirResultado("Carácter no soportado", procesarMensaje("HOLA_1", 3, cifradoCesar))
+    imprimirResultado("Clave XOR inválida", procesarMensaje("scala", 0, cifradoXOR))
+  }
+}
 
 ```
 
