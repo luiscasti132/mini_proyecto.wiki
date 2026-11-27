@@ -33,29 +33,6 @@ def procesarMensaje(
 
   mensaje.map(c => cifrar(c, clave))
 }
-## Estrategias de cifrado (César y XOR)
-
-// Cifrado César, letras A-Z y a-z
-  val cifradoCesar: (Char, Int) => Char = (c, k) => {
-    if (!c.isLetter || !((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))) {
-      throw new IllegalArgumentException(s"Carácter no soportado en César: '$c'")
-    }
-    if (k == 0) {
-      throw new IllegalArgumentException("La clave César no puede ser 0.")
-    }
-
-    val base = if (c.isUpper) 'A' else 'a'
-    val desplazamiento = ((c - base + k) % 26 + 26) % 26
-    (base + desplazamiento).toChar
-  }
-
-  // Cifrado XOR usando el operador (^) sobre el código ASCII
-  val cifradoXOR: (Char, Int) => Char = (c, k) => {
-    if (k <= 0 || k > 255) {
-      throw new IllegalArgumentException(s"Clave XOR inválida: $k (debe estar entre 1 y 255)")
-    }
-    (c.toInt ^ k).toChar
-  }
 
 ```
 
