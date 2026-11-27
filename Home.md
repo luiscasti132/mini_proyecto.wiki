@@ -111,3 +111,8 @@ def main(args: Array[String]): Unit = {
 
 ```
 
+## Captura de Ejecución
+
+<img width="1917" height="500" alt="image" src="https://github.com/user-attachments/assets/e2e56ef8-d488-48e6-8d62-90bd6d08bfd9" />
+
+
