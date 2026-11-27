@@ -1,4 +1,3 @@
-Welcome to the mini_proyecto wiki!
 # Mini Proyecto: Higher Order Functions en Criptografía
 
 Documentación del proyecto de **Programación Funcional y Reactiva** sobre el uso de funciones de orden superior (`Higher-Order Functions`), colecciones inmutables con `map` y manejo de excepciones con `Try` en Scala.
