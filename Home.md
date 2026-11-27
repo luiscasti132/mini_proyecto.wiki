@@ -116,3 +116,20 @@ def main(args: Array[String]): Unit = {
 <img width="1917" height="500" alt="image" src="https://github.com/user-attachments/assets/e2e56ef8-d488-48e6-8d62-90bd6d08bfd9" />
 
 
+## Resumen de resultados
+
+- **César (`"FUNCIONAL"`, `k = 3`):** cifra a `IXQFLRQDO` y al descifrar con `k = -3` recupera `FUNCIONAL`.
+- **XOR (`"scala"`, `k = 5`):** cifra a `vfdid` y al aplicar nuevamente `k = 5` recupera `scala`.
+- **Manejo de errores:** captura de forma controlada mensajes vacíos o nulos, caracteres no soportados en César (como `_` en `"HOLA_1"`) y claves XOR inválidas (`k = 0`) devolviendo `Failure` dentro de `Try`.
+
+## Preguntas de reflexión
+
+### ¿Por qué el método XOR es su propia función inversa utilizando el mismo operador `^`, mientras que el César requiere invertir el signo de la clave?
+Porque la operación XOR a nivel de bits es involutiva: aplicar la misma clave dos veces cancela el cambio y devuelve el valor original (`(c ^ k) ^ k == c`). En cambio, el cifrado César suma un desplazamiento sobre el alfabeto de 26 letras, por lo que para regresar a la letra original hay que restar ese desplazamiento usando `-k`.
+
+### ¿Qué ventajas ofrece el uso de `map` sobre un bucle `for` tradicional en este contexto?
+`map` transforma cada carácter y produce una nueva cadena sin depender de variables mutables ni de llevar índices manualmente, lo que hace el código más claro, directo y fácil de integrar con `Try`.
+
+### ¿Cómo ayuda el tipado estático a prevenir errores al pasar funciones como argumentos?
+El tipado estático revisa en tiempo de compilación que la función o lambda enviada respete la firma `(Char, Int) => Char`, evitando fallos por parámetros incorrectos, tipos incompatibles o retornos distintos al esperado antes de ejecutar el programa.
+
